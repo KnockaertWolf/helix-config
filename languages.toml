@@ -1,0 +1,25 @@
+# ---------- C ----------
+[language-server.clangd]
+command = "clangd"
+args = [
+  "--background-index",
+  "--clang-tidy",
+  "--completion-style=detailed",
+  "--header-insertion=iwyu",
+]
+
+[[language]]
+name = "c"
+language-servers = ["clangd"]
+formatter = { command = "clang-format", args = ["--assume-filename=file.c"] }
+auto-format = true
+indent = { tab-width = 4, unit = "    " }
+
+# ---------- Makefile ----------
+[language-server.autotools-language-server]
+command = "autotools-language-server"
+
+[[language]]
+name = "make"
+language-servers = ["autotools-language-server"]
+indent = { tab-width = 4, unit = "\t" }
